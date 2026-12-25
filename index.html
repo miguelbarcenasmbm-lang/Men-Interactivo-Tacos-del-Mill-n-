@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="ivory">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tacos del Millón de David — Menú Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       1. VARIABLES DE TEMA (Edita aquí los colores y fuentes)
+       ========================================================= */
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --transition: 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Tema 1: Marfil / Crema Editorial */
+    [data-theme="ivory"] {
+      --bg: #FAF8F5;
+      --surface: #FFFFFF;
+      --surface-alt: #F3EFEA;
+      --text: #1E1C1A;
+      --text-muted: #6E6860;
+      --accent: #7A232E;
+      --accent-contrast: #FFFFFF;
+      --border: #E5DFD6;
+    }
+
+    /* Tema 2: Oscuro Elegante */
+    [data-theme="dark"] {
+      --bg: #121212;
+      --surface: #1A1A1A;
+      --surface-alt: #242424;
+      --text: #F2EFE9;
+      --text-muted: #9E988E;
+      --accent: #C8A97E;
+      --accent-contrast: #121212;
+      --border: #2E2D2B;
+    }
+
+    /* Tema 3: Monocromático Sobrio */
+    [data-theme="mono"] {
+      --bg: #FFFFFF;
+      --surface: #FAFAFA;
+      --surface-alt: #F0F0F0;
+      --text: #111111;
+      --text-muted: #666666;
+      --accent: #111111;
+      --accent-contrast: #FFFFFF;
+      --border: #E0E0E0;
+    }
+
+    /* =========================================================
+       2. ESTILOS BASE Y ESTRUCTURA
+       ========================================================= */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 110px;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Encabezado Editorial */
+    header {
+      padding: 32px 0 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Selector de Tema + Mesa */
+    .top-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .theme-switcher {
+      display: flex;
+      gap: 6px;
+    }
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+    .table-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      width: 115px;
+      text-align: right;
+    }
+
+    /* Navegación Fija de Categorías */
+    .nav-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .tab-btn.active {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* Filtro de Proteínas */
+    .protein-bar {
+      padding: 16px 0 8px;
+    }
+    .filter-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .protein-chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .protein-chips::-webkit-scrollbar { display: none; }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .chip.active {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    /* Secciones y Tarjetas Minimalistas */
+    section.menu-section {
+      margin-top: 28px;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+    }
+    .section-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .item-info { flex: 1; }
+    .item-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .item-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .item-price {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .add-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .add-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .add-btn.added {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    /* Barra Flotante Inferior de Cuenta */
+    .cart-bar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 640px;
+      background: var(--accent);
+      color: var(--accent-contrast);
+      padding: 14px 20px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+      cursor: pointer;
+      z-index: 30;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .cart-bar.hidden {
+      transform: translate(-50%, 120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Modal / Drawer de Selección y Cuenta */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      background: var(--bg);
+      color: var(--text);
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      border-radius: 20px 20px 0 0;
+      padding: 24px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    /* Opciones dentro del Modal */
+    .option-group-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin: 16px 0 8px;
+      display: block;
+    }
+    .option-group-label:first-of-type { margin-top: 0; }
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+      margin: 12px 0 20px;
+    }
+    .option-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .option-btn.selected {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+
+    /* Resumen de Cuenta y Propina */
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .cart-row-info { flex: 1; }
+    .cart-row-name { font-weight: 600; }
+    .cart-row-detail { font-size: 12px; color: var(--text-muted); }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .qty-count { min-width: 18px; text-align: center; font-weight: 600; }
+    .cart-line-total { min-width: 64px; text-align: right; font-weight: 600; }
+
+    .tip-row {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0 4px;
+    }
+    .tip-btn {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 0;
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tip-btn.selected {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+    }
+    .total-row.grand {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .send-btn {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .send-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .ghost-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      padding: 28px 0;
+    }
+    .order-preview {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 14px;
+    }
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+      padding: 28px 0 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-eyebrow">Desde 1984</div>
+      <h1>Tacos del Millón</h1>
+      <div class="brand-sub">De David</div>
+      <div class="top-controls">
+        <div class="theme-switcher" id="themeSwitcher">
+          <button class="theme-btn active" data-theme="ivory">Marfil</button>
+          <button class="theme-btn" data-theme="dark">Oscuro</button>
+          <button class="theme-btn" data-theme="mono">Mono</button>
+        </div>
+        <input class="table-input" id="tableInput" type="text" placeholder="Mesa" autocomplete="off" />
+      </div>
+    </header>
+
+    <nav class="nav-sticky">
+      <div class="category-tabs" id="categoryTabs"></div>
+    </nav>
+
+    <div class="protein-bar">
+      <span class="filter-label">Proteína para tus tacos</span>
+      <div class="protein-chips" id="proteinChips"></div>
+    </div>
+
+    <main id="menuRoot"></main>
+
+    <footer>
+      Precios en pesos mexicanos. Pregunta por los sabores del día y disponibilidad.
+    </footer>
+  </div>
+
+  <div class="cart-bar hidden" id="cartBar">
+    <span id="cartBarText">Ver cuenta</span>
+    <strong id="cartBarTotal">$0</strong>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <span class="modal-title" id="modalTitle">Tu cuenta</span>
+        <button class="close-btn" id="modalClose" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       CONFIGURACIÓN — Edita aquí el número de WhatsApp de la
+       taquería (con lada, sin + ni espacios, ej. 5214771234567).
+       Si queda vacío, el pedido se copia al portapapeles.
+       ========================================================= */
+    var WHATSAPP_NUMBER = "";
+
+    /* =========================================================
+       DATOS DEL MENÚ — Precios confirmados de Tacos del Millón
+       ========================================================= */
+    var PROTEINS = ["Arrachera","Bistec","Chorizo","Buche","Sesos","Costilla","Lengua","Tuétano","Suadero","Cabeza","Tripa","Pastor"];
+    var FLAVORS = ["Horchata","Jamaica","Fresa","Pepino/Limón","Jamaica Chía"];
+
+    var CATEGORIES = [
+      { id: "tacos",        title: "Tacos",            note: "Proteína a elegir" },
+      { id: "tortas",       title: "Tortas y Volcán",  note: "" },
+      { id: "quesadillas",  title: "Quesadillas",      note: "" },
+      { id: "acompanamientos", title: "Acompañamientos", note: "" },
+      { id: "aguas",        title: "Aguas de Sabor",   note: "Fruta natural" },
+      { id: "bebidas",      title: "Bebidas",          note: "$50 parejo" },
+      { id: "postres",      title: "Postres",          note: "$40 c/u" }
+    ];
+
+    /* kind: protein = elige proteína · size = elige tamaño (aguas) · none = directo */
+    var MENU = [
+      { id: "taco-maiz",    cat: "tacos", name: "Taco de Maíz",    desc: "Tortilla de maíz con la proteína que elijas, cebolla, cilantro y salsa de la casa.", price: 50, kind: "protein" },
+      { id: "tacos-light",  cat: "tacos", name: "Tacos Light",     desc: "Nuestro taco original desde 1984.", price: 80, kind: "protein" },
+      { id: "tacos-harina", cat: "tacos", name: "Tacos de Harina", desc: "Tortilla de harina con la proteína que elijas.", price: 50, kind: "protein" },
+      { id: "durita",       cat: "tacos", name: "Durita",          desc: "Tortilla crujiente con proteína a elegir.", price: 50, kind: "protein" },
+
+      { id: "torta",  cat: "tortas", name: "Torta",  desc: "Pan con la proteína que elijas.", price: 70, kind: "protein" },
+      { id: "volcan", cat: "tortas", name: "Volcán", desc: "Tortilla de maíz, queso fundido y proteína a elegir.", price: 80, kind: "protein" },
+
+      { id: "quesadilla-maiz",    cat: "quesadillas", name: "Quesadilla de Maíz",    desc: "Tortilla de maíz, proteína a elegir, queso y salsas.", price: 80, kind: "protein" },
+      { id: "quesadilla-harina",  cat: "quesadillas", name: "Quesadilla de Harina",  desc: "Tortilla de harina, proteína a elegir, queso y salsas.", price: 80, kind: "protein" },
+      { id: "quesadilla-sencilla",cat: "quesadillas", name: "Quesadilla Sencilla",   desc: "Tortilla a elegir con queso fundido.", price: 50, kind: "none" },
+
+      { id: "costra", cat: "acompanamientos", name: "Costra de Queso", desc: "Costra crujiente de queso dorado.", price: 30, kind: "none" },
+
+      { id: "agua", cat: "aguas", name: "Agua de Sabor", desc: "Hechas de fruta natural. Pregunta por los sabores del día y disponibilidad.", price: 20, kind: "size" },
+
+      { id: "sprite",            cat: "bebidas", name: "Sprite",               desc: "", price: 50, kind: "none" },
+      { id: "agua-natural",      cat: "bebidas", name: "Agua Natural",         desc: "", price: 50, kind: "none" },
+      { id: "coca",              cat: "bebidas", name: "Coca Cola",            desc: "", price: 50, kind: "none" },
+      { id: "coca-mini",         cat: "bebidas", name: "Coca Cola Mini",       desc: "", price: 50, kind: "none" },
+      { id: "coca-light",        cat: "bebidas", name: "Coca Cola Light",      desc: "", price: 50, kind: "none" },
+      { id: "coca-zero",         cat: "bebidas", name: "Coca Cola Sin Azúcar", desc: "", price: 50, kind: "none" },
+      { id: "sprite-zero",       cat: "bebidas", name: "Sprite sin Azúcar",    desc: "", price: 50, kind: "none" },
+      { id: "mundet",            cat: "bebidas", name: "Sidral Mundet",        desc: "", price: 50, kind: "none" },
+      { id: "mundet-light",      cat: "bebidas", name: "Sidral Mundet Light",  desc: "", price: 50, kind: "none" },
+      { id: "chaparritas",       cat: "bebidas", name: "Chaparritas de Sabor", desc: "", price: 50, kind: "none" },
+      { id: "agua-mineral",      cat: "bebidas", name: "Agua Mineral",         desc: "", price: 50, kind: "none" },
+      { id: "sangria",           cat: "bebidas", name: "Sangría Señorial",     desc: "", price: 50, kind: "none" },
+      { id: "sangria-light",     cat: "bebidas", name: "Sangría Señorial Light", desc: "", price: 50, kind: "none" },
+
+      { id: "fresas",   cat: "postres", name: "Fresas Con Crema",   desc: "Fresas en crema dulce de la casa, porción personal.", price: 40, kind: "none" },
+      { id: "gelatina", cat: "postres", name: "Gelatina De Mazapán", desc: "Gelatina cremosa sabor mazapán, porción personal.", price: 40, kind: "none" },
+      { id: "pie",      cat: "postres", name: "Pie De Queso",        desc: "Pastel de queso cremoso con base de galleta.", price: 40, kind: "none" },
+      { id: "carlota",  cat: "postres", name: "Carlota De Limón",    desc: "Capas de galleta y crema de limón.", price: 40, kind: "none" }
+    ];
+
+    var SIZES = [
+      { label: "Vaso",       price: 20 },
+      { label: "Medio litro", price: 50 },
+      { label: "Litro",     price: 90 }
+    ];
+
+    /* =========================================================
+       ESTADO
+       ========================================================= */
+    var cart = [];            // { key, name, detail, price, qty }
+    var tipPct = 0;
+    var selectedProtein = ""; // proteína elegida en el filtro
+    var modalMode = null;     // 'options' | 'cart'
+    var modalItem = null;
+    var optProtein = "";
+    var optSize = null;       // índice en SIZES
+    var optFlavor = "";
+
+    var $ = function (s) { return document.querySelector(s); };
+    var money = function (n) { return "$" + n.toLocaleString("es-MX"); };
+
+    /* =========================================================
+       RENDER DEL MENÚ
+       ========================================================= */
+    function renderTabs() {
+      var tabs = $("#categoryTabs");
+      tabs.innerHTML = "";
+      CATEGORIES.forEach(function (c, i) {
+        var b = document.createElement("button");
+        b.className = "tab-btn" + (i === 0 ? " active" : "");
+        b.textContent = c.title;
+        b.onclick = function () {
+          document.querySelectorAll(".tab-btn").forEach(function (t) { t.classList.remove("active"); });
+          b.classList.add("active");
+          var sec = document.getElementById("sec-" + c.id);
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+        tabs.appendChild(b);
+      });
+    }
+
+    function renderProteins() {
+      var wrap = $("#proteinChips");
+      wrap.innerHTML = "";
+      var all = document.createElement("button");
+      all.className = "chip" + (selectedProtein === "" ? " active" : "");
+      all.textContent = "Todas";
+      all.onclick = function () { selectedProtein = ""; renderProteins(); };
+      wrap.appendChild(all);
+      PROTEINS.forEach(function (p) {
+        var c = document.createElement("button");
+        c.className = "chip" + (selectedProtein === p ? " active" : "");
+        c.textContent = p;
+        c.onclick = function () {
+          selectedProtein = (selectedProtein === p) ? "" : p;
+          renderProteins();
+        };
+        wrap.appendChild(c);
+      });
+    }
+
+    function priceLabel(item) {
+      if (item.kind === "size") return "desde " + money(item.price);
+      return money(item.price);
+    }
+
+    function renderMenu() {
+      var root = $("#menuRoot");
+      root.innerHTML = "";
+      CATEGORIES.forEach(function (c) {
+        var items = MENU.filter(function (m) { return m.cat === c.id; });
+        if (!items.length) return;
+        var sec = document.createElement("section");
+        sec.className = "menu-section";
+        sec.id = "sec-" + c.id;
+        var head = document.createElement("div");
+        head.className = "section-header";
+        head.innerHTML = '<span class="section-title"></span>' +
+          (c.note ? '<span class="section-note"></span>' : "");
+        head.querySelector(".section-title").textContent = c.title;
+        if (c.note) head.querySelector(".section-note").textContent = c.note;
+        sec.appendChild(head);
+        items.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "menu-item";
+          var info = document.createElement("div");
+          info.className = "item-info";
+          var nm = document.createElement("div");
+          nm.className = "item-name";
+          nm.textContent = item.name;
+          info.appendChild(nm);
+          if (item.desc) {
+            var ds = document.createElement("div");
+            ds.className = "item-desc";
+            ds.textContent = item.desc;
+            info.appendChild(ds);
+          }
+          var actions = document.createElement("div");
+          actions.className = "item-actions";
+          var pr = document.createElement("div");
+          pr.className = "item-price";
+          pr.textContent = priceLabel(item);
+          var btn = document.createElement("button");
+          btn.className = "add-btn";
+          btn.textContent = "Agregar";
+          btn.onclick = function () { onAdd(item, btn); };
+          actions.appendChild(pr);
+          actions.appendChild(btn);
+          row.appendChild(info);
+          row.appendChild(actions);
+          sec.appendChild(row);
+        });
+        root.appendChild(sec);
+      });
+    }
+
+    /* =========================================================
+       AGREGAR AL PEDIDO
+       ========================================================= */
+    function onAdd(item, btn) {
+      if (item.kind === "none") {
+        addToCart({ key: item.id, name: item.name, detail: "", price: item.price, qty: 1 });
+        btn.textContent = "✓ Agregado";
+        btn.classList.add("added");
+        setTimeout(function () { btn.textContent = "Agregar"; btn.classList.remove("added"); }, 900);
+        return;
+      }
+      openOptions(item);
+    }
+
+    function addToCart(line) {
+      var found = null;
+      cart.forEach(function (l) { if (l.key === line.key) found = l; });
+      if (found) found.qty += line.qty;
+      else cart.push(line);
+      renderCartBar();
+    }
+
+    /* =========================================================
+       MODAL DE OPCIONES
+       ========================================================= */
+    function openModal(title) {
+      $("#modalTitle").textContent = title;
+      $("#modalBackdrop").classList.add("open");
+    }
+    function closeModal() {
+      $("#modalBackdrop").classList.remove("open");
+      modalMode = null;
+      modalItem = null;
+    }
+
+    function openOptions(item) {
+      modalMode = "options";
+      modalItem = item;
+      optProtein = selectedProtein || "";
+      optSize = null;
+      optFlavor = "";
+      var body = $("#modalBody");
+      body.innerHTML = "";
+      var name = document.createElement("div");
+      name.className = "item-name";
+      name.style.fontSize = "18px";
+      name.textContent = item.name;
+      body.appendChild(name);
+      if (item.desc) {
+        var ds = document.createElement("div");
+        ds.className = "item-desc";
+        ds.textContent = item.desc;
+        body.appendChild(ds);
+      }
+      if (item.kind === "protein") {
+        body.appendChild(optionLabel("Elige la proteína"));
+        body.appendChild(optionGrid(PROTEINS, function (v) { return optProtein === v; }, function (v) {
+          optProtein = v;
+          refreshOptionGrids();
+        }));
+      }
+      if (item.kind === "size") {
+        body.appendChild(optionLabel("Elige el tamaño"));
+        body.appendChild(optionGrid(SIZES.map(function (s) { return s.label + " · " + money(s.price); }), function (v, i) { return optSize === i; }, function (v, i) {
+          optSize = i;
+          refreshOptionGrids();
+        }));
+        body.appendChild(optionLabel("Sabor (pregunta por los del día)"));
+        body.appendChild(optionGrid(FLAVORS, function (v) { return optFlavor === v; }, function (v) {
+          optFlavor = (optFlavor === v) ? "" : v;
+          refreshOptionGrids();
+        }));
+      }
+      var actions = document.createElement("div");
+      actions.className = "modal-actions";
+      var add = document.createElement("button");
+      add.className = "send-btn";
+      add.id = "optAddBtn";
+      add.textContent = "Agregar a la cuenta";
+      add.onclick = confirmOptions;
+      actions.appendChild(add);
+      var back = document.createElement("button");
+      back.className = "ghost-btn";
+      back.textContent = "Seguir viendo el menú";
+      back.onclick = closeModal;
+      actions.appendChild(back);
+      body.appendChild(actions);
+      refreshOptionGrids();
+      openModal(item.name);
+    }
+
+    function optionLabel(text) {
+      var l = document.createElement("span");
+      l.className = "option-group-label";
+      l.textContent = text;
+      return l;
+    }
+
+    function optionGrid(values, isSelected, onPick) {
+      var grid = document.createElement("div");
+      grid.className = "option-grid";
+      values.forEach(function (v, i) {
+        var b = document.createElement("button");
+        b.className = "option-btn" + (isSelected(v, i) ? " selected" : "");
+        b.textContent = v;
+        b.onclick = function () { onPick(v, i); };
+        grid.appendChild(b);
+      });
+      return grid;
+    }
+
+    function refreshOptionGrids() {
+      // Re-dibuja el modal de opciones con la selección actual
+      if (modalMode !== "options" || !modalItem) return;
+      var item = modalItem;
+      var body = $("#modalBody");
+      var scroll = body.scrollTop;
+      // Reconstruye solo las grids: forma simple, re-abre el modal
+      var keepTitle = $("#modalTitle").textContent;
+      openOptionsKeep(item);
+      $("#modalTitle").textContent = keepTitle;
+      body.scrollTop = scroll;
+    }
+
+    function openOptionsKeep(item) {
+      var body = $("#modalBody");
+      body.innerHTML = "";
+      var name = document.createElement("div");
+      name.className = "item-name";
+      name.style.fontSize = "18px";
+      name.textContent = item.name;
+      body.appendChild(name);
+      if (item.desc) {
+        var ds = document.createElement("div");
+        ds.className = "item-desc";
+        ds.textContent = item.desc;
+        body.appendChild(ds);
+      }
+      if (item.kind === "protein") {
+        body.appendChild(optionLabel("Elige la proteína"));
+        body.appendChild(optionGrid(PROTEINS, function (v) { return optProtein === v; }, function (v) {
+          optProtein = v;
+          refreshOptionGrids();
+        }));
+      }
+      if (item.kind === "size") {
+        body.appendChild(optionLabel("Elige el tamaño"));
+        body.appendChild(optionGrid(SIZES.map(function (s) { return s.label + " · " + money(s.price); }), function (v, i) { return optSize === i; }, function (v, i) {
+          optSize = i;
+          refreshOptionGrids();
+        }));
+        body.appendChild(optionLabel("Sabor (pregunta por los del día)"));
+        body.appendChild(optionGrid(FLAVORS, function (v) { return optFlavor === v; }, function (v) {
+          optFlavor = (optFlavor === v) ? "" : v;
+          refreshOptionGrids();
+        }));
+      }
+      var actions = document.createElement("div");
+      actions.className = "modal-actions";
+      var add = document.createElement("button");
+      add.className = "send-btn";
+      add.id = "optAddBtn";
+      add.textContent = "Agregar a la cuenta";
+      add.onclick = confirmOptions;
+      actions.appendChild(add);
+      var back = document.createElement("button");
+      back.className = "ghost-btn";
+      back.textContent = "Seguir viendo el menú";
+      back.onclick = closeModal;
+      actions.appendChild(back);
+      body.appendChild(actions);
+      updateOptAddBtn();
+    }
+
+    function updateOptAddBtn() {
+      var btn = $("#optAddBtn");
+      if (!btn || !modalItem) return;
+      if (modalItem.kind === "protein") btn.disabled = !optProtein;
+      if (modalItem.kind === "size") btn.disabled = (optSize === null);
+    }
+
+    function confirmOptions() {
+      var item = modalItem;
+      if (item.kind === "protein") {
+        if (!optProtein) return;
+        addToCart({ key: item.id + "|" + optProtein, name: item.name, detail: optProtein, price: item.price, qty: 1 });
+      }
+      if (item.kind === "size") {
+        if (optSize === null) return;
+        var size = SIZES[optSize];
+        var detail = size.label + (optFlavor ? " · " + optFlavor : " · Sabor del día");
+        addToCart({ key: item.id + "|" + size.label + "|" + (optFlavor || "dia"), name: item.name, detail: detail, price: size.price, qty: 1 });
+      }
+      closeModal();
+    }
+
+    /* =========================================================
+       CUENTA / CARRITO
+       ========================================================= */
+    function cartCount() {
+      var n = 0;
+      cart.forEach(function (l) { n += l.qty; });
+      return n;
+    }
+    function cartSubtotal() {
+      var n = 0;
+      cart.forEach(function (l) { n += l.price * l.qty; });
+      return n;
+    }
+    function renderCartBar() {
+      var bar = $("#cartBar");
+      var n = cartCount();
+      if (!n) { bar.classList.add("hidden"); return; }
+      bar.classList.remove("hidden");
+      $("#cartBarText").textContent = "Ver cuenta · " + n + (n === 1 ? " artículo" : " artículos");
+      $("#cartBarTotal").textContent = money(cartSubtotal());
+    }
+
+    function openCart() {
+      modalMode = "cart";
+      var body = $("#modalBody");
+      body.innerHTML = "";
+      var mesa = $("#tableInput").value.trim();
+      if (!cart.length) {
+        var em = document.createElement("div");
+        em.className = "empty-msg";
+        em.textContent = "Tu cuenta está vacía. Agrega algo del menú.";
+        body.appendChild(em);
+      } else {
+        cart.forEach(function (line, idx) {
+          var row = document.createElement("div");
+          row.className = "cart-row";
+          var info = document.createElement("div");
+          info.className = "cart-row-info";
+          var nm = document.createElement("div");
+          nm.className = "cart-row-name";
+          nm.textContent = line.name;
+          info.appendChild(nm);
+          if (line.detail) {
+            var dt = document.createElement("div");
+            dt.className = "cart-row-detail";
+            dt.textContent = line.detail;
+            info.appendChild(dt);
+          }
+          var qty = document.createElement("div");
+          qty.className = "qty-controls";
+          var minus = document.createElement("button");
+          minus.className = "qty-btn";
+          minus.textContent = "−";
+          minus.onclick = function () { changeQty(idx, -1); };
+          var count = document.createElement("span");
+          count.className = "qty-count";
+          count.textContent = line.qty;
+          var plus = document.createElement("button");
+          plus.className = "qty-btn";
+          plus.textContent = "+";
+          plus.onclick = function () { changeQty(idx, 1); };
+          qty.appendChild(minus);
+          qty.appendChild(count);
+          qty.appendChild(plus);
+          var tot = document.createElement("div");
+          tot.className = "cart-line-total";
+          tot.textContent = money(line.price * line.qty);
+          row.appendChild(info);
+          row.appendChild(qty);
+          row.appendChild(tot);
+          body.appendChild(row);
+        });
+
+        body.appendChild(optionLabel("Propina"));
+        var tipRow = document.createElement("div");
+        tipRow.className = "tip-row";
+        [[0, "Sin propina"], [10, "10%"], [15, "15%"]].forEach(function (t) {
+          var b = document.createElement("button");
+          b.className = "tip-btn" + (tipPct === t[0] ? " selected" : "");
+          b.textContent = t[1];
+          b.onclick = function () { tipPct = t[0]; openCart(); };
+          tipRow.appendChild(b);
+        });
+        body.appendChild(tipRow);
+
+        var sub = cartSubtotal();
+        var tip = Math.round(sub * tipPct / 100);
+        body.appendChild(totalRow("Subtotal", money(sub)));
+        if (tipPct > 0) body.appendChild(totalRow("Propina (" + tipPct + "%)", money(tip)));
+        var grand = document.createElement("div");
+        grand.className = "total-row grand";
+        grand.innerHTML = "<span>Total</span><span></span>";
+        grand.querySelectorAll("span")[1].textContent = money(sub + tip);
+        body.appendChild(grand);
+      }
+
+      var actions = document.createElement("div");
+      actions.className = "modal-actions";
+      var send = document.createElement("button");
+      send.className = "send-btn";
+      send.textContent = "Enviar pedido por WhatsApp";
+      send.disabled = !cart.length;
+      send.onclick = sendOrder;
+      actions.appendChild(send);
+      if (cart.length) {
+        var clear = document.createElement("button");
+        clear.className = "ghost-btn";
+        clear.textContent = "Limpiar cuenta";
+        clear.onclick = function () { cart = []; tipPct = 0; renderCartBar(); openCart(); };
+        actions.appendChild(clear);
+      }
+      var back = document.createElement("button");
+      back.className = "ghost-btn";
+      back.textContent = "Seguir pidiendo";
+      back.onclick = closeModal;
+      actions.appendChild(back);
+      body.appendChild(actions);
+      openModal(mesa ? "Tu cuenta · Mesa " + mesa : "Tu cuenta");
+    }
+
+    function totalRow(label, value) {
+      var r = document.createElement("div");
+      r.className = "total-row";
+      var a = document.createElement("span");
+      a.textContent = label;
+      var b = document.createElement("span");
+      b.textContent = value;
+      r.appendChild(a);
+      r.appendChild(b);
+      return r;
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      renderCartBar();
+      openCart();
+    }
+
+    function buildOrderText() {
+      var mesa = $("#tableInput").value.trim();
+      var lines = ["TACOS DEL MILLÓN — Pedido"];
+      if (mesa) lines.push("Mesa: " + mesa);
+      lines.push("--------------------");
+      cart.forEach(function (l) {
+        lines.push(l.qty + "x " + l.name + (l.detail ? " (" + l.detail + ")" : "") + " — " + money(l.price * l.qty));
+      });
+      lines.push("--------------------");
+      var sub = cartSubtotal();
+      var tip = Math.round(sub * tipPct / 100);
+      lines.push("Subtotal: " + money(sub));
+      if (tipPct > 0) lines.push("Propina (" + tipPct + "%): " + money(tip));
+      lines.push("Total: " + money(sub + tip));
+      return lines.join("\n");
+    }
+
+    function sendOrder() {
+      var text = buildOrderText();
+      var body = $("#modalBody");
+      var old = body.querySelector(".order-preview");
+      if (old) old.remove();
+      if (WHATSAPP_NUMBER) {
+        window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
+      } else {
+        var prev = document.createElement("div");
+        prev.className = "order-preview";
+        prev.textContent = text + "\n\n(Copia este pedido y mándalo por WhatsApp a la taquería.)";
+        body.appendChild(prev);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+      }
+    }
+
+    /* =========================================================
+       TEMA Y ARRANQUE
+       ========================================================= */
+    function setTheme(name) {
+      document.documentElement.setAttribute("data-theme", name);
+      try { localStorage.setItem("tdm-theme", name); } catch (e) {}
+      document.querySelectorAll(".theme-btn").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-theme") === name);
+      });
+    }
+
+    document.querySelectorAll(".theme-btn").forEach(function (b) {
+      b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme")); });
+    });
+    try {
+      var saved = localStorage.getItem("tdm-theme");
+      if (saved) setTheme(saved);
+      var savedMesa = localStorage.getItem("tdm-mesa");
+      if (savedMesa) $("#tableInput").value = savedMesa;
+    } catch (e) {}
+    $("#tableInput").addEventListener("input", function () {
+      try { localStorage.setItem("tdm-mesa", $("#tableInput").value); } catch (e) {}
+    });
+
+    $("#cartBar").addEventListener("click", openCart);
+    $("#modalClose").addEventListener("click", closeModal);
+    $("#modalBackdrop").addEventListener("click", function (e) {
+      if (e.target === $("#modalBackdrop")) closeModal();
+    });
+
+    renderTabs();
+    renderProteins();
+    renderMenu();
+    renderCartBar();
+  </script>
+</body>
+</html>
